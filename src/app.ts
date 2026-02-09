@@ -6,7 +6,7 @@ app.use(express.json());
 router(app);
 
 app.get("/", (_, res: Response) => {
-  res.send("Bem vindo ao curso de TypeScript!");
+  res.send("Bem-vindo ao curso de API com TypeScript");
 });
 
 function criaPet(id: number, nome: string, especie: string, idade: number, adotado: boolean) {
