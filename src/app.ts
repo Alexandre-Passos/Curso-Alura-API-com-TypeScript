@@ -1,5 +1,15 @@
 import express, { Response } from "express";
 import router from "./routes";
+/* Configuração do TypeORM */
+import "reflect-metadata"
+import { AppDataSource } from "./config/dataSource";
+
+AppDataSource.initialize().then(() => {
+  console.log("Conexão com o banco de dados estabelecida");
+}).catch((erro) => {
+  console.log(erro);
+});
+
 
 const app = express();
 app.use(express.json());
